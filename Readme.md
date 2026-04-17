@@ -415,13 +415,3 @@ npm install
 npm run dev -- --webpack
 # Open http://localhost:3000
 ```
-
----
-
-<div align="center">
-
-**Made with ❤️ in Chennai · Rajalakshmi Institute of Technology**
-
-[⬆ Back to Top](#alphacore-trading-terminal)
-
-</div>
