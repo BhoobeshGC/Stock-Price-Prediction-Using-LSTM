@@ -1,0 +1,542 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* =============================================
+   DESIGN TOKENS — Single source of truth
+   ============================================= */
+:root {
+  /* Brand palette */
+  --accent:        #00FF41;
+  --accent-soft:   rgba(0, 255, 65, 0.12);
+  --accent-border: rgba(0, 255, 65, 0.3);
+  --accent-glow:   0 0 20px rgba(0, 255, 65, 0.25);
+
+  --blue:          #0096FF;
+  --blue-soft:     rgba(0, 150, 255, 0.12);
+  --blue-border:   rgba(0, 150, 255, 0.3);
+
+  --gold:          #FFD700;
+  --gold-soft:     rgba(255, 215, 0, 0.12);
+  --gold-border:   rgba(255, 215, 0, 0.3);
+  --gold-glow:     0 0 20px rgba(255, 215, 0, 0.25);
+
+  /* Surface system — dark theme */
+  --bg-base:       #080808;
+  --bg-raised:     #0f0f0f;
+  --bg-overlay:    #161616;
+  --bg-subtle:     rgba(255, 255, 255, 0.03);
+  --bg-muted:      rgba(255, 255, 255, 0.06);
+
+  /* Borders */
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Glass */
+  --glass-bg:      rgba(10, 10, 10, 0.65);
+  --glass-border:  rgba(255, 255, 255, 0.08);
+  --glass-blur:    24px;
+
+  /* Text */
+  --text-primary:  #f4f4f5;
+  --text-secondary:#a1a1aa;
+  --text-muted:    #52525b;
+
+  /* Semantic */
+  --success:       #10b981;
+  --success-soft:  rgba(16, 185, 129, 0.1);
+  --danger:        #f43f5e;
+  --danger-soft:   rgba(244, 63, 94, 0.1);
+  --warning:       #f59e0b;
+  --warning-soft:  rgba(245, 158, 11, 0.1);
+
+  /* Layout */
+  --sidebar-w:     5rem;      /* 80px */
+  --header-h:      4rem;      /* 64px */
+  --panel-radius:  1rem;
+  --card-radius:   0.75rem;
+
+  /* Transitions */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --duration:      200ms;
+}
+
+/* =============================================
+   LIGHT THEME OVERRIDES
+   ============================================= */
+:root.light-theme {
+  --accent:        #0066FF;
+  --accent-soft:   rgba(0, 102, 255, 0.08);
+  --accent-border: rgba(0, 102, 255, 0.25);
+  --accent-glow:   0 0 20px rgba(0, 102, 255, 0.15);
+
+  --bg-base:       #f8f9fb;
+  --bg-raised:     #ffffff;
+  --bg-overlay:    #f1f3f6;
+  --bg-subtle:     rgba(0, 0, 0, 0.02);
+  --bg-muted:      rgba(0, 0, 0, 0.05);
+
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --glass-bg:      rgba(255, 255, 255, 0.85);
+  --glass-border:  rgba(0, 0, 0, 0.10);
+
+  --text-primary:  #111111;
+  --text-secondary:#6b7280;
+  --text-muted:    #9ca3af;
+}
+
+/* =============================================
+   BASE RESET & BODY
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  overflow: hidden;
+}
+
+/* Allow scroll on mobile body */
+@media (max-width: 767px) {
+  body {
+    overflow: auto;
+  }
+}
+
+/* =============================================
+   ATMOSPHERE
+   ============================================= */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(0,255,65,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 95% 90%, rgba(0,150,255,0.05) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 85%, rgba(16,185,129,0.03) 0%, transparent 40%);
+}
+
+.light-theme .atmosphere {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(0,102,255,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 95% 90%, rgba(0,102,255,0.04) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 85%, rgba(59,130,246,0.02) 0%, transparent 40%);
+}
+
+/* =============================================
+   GLASS PANEL
+   ============================================= */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.light-theme .glass-panel {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* =============================================
+   CARDS & SURFACES
+   ============================================= */
+.card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  transition: border-color var(--duration) var(--ease-out),
+              box-shadow var(--duration) var(--ease-out),
+              transform var(--duration) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.light-theme .card-interactive:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* =============================================
+   SIDEBAR RESPONSIVE
+   ============================================= */
+
+/* Desktop: vertical left dock */
+.sidebar {
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0.75rem;
+  gap: 0;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Mobile: horizontal bottom bar */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 4rem;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 1rem;
+    z-index: 100;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin: 0 !important;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0 !important;
+  }
+
+  .sidebar .logo-mark {
+    display: none;
+  }
+
+  .sidebar nav {
+    flex-direction: row !important;
+    gap: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    justify-content: space-around;
+  }
+
+  .sidebar .bottom-controls {
+    display: none;
+  }
+
+  .sidebar [data-tooltip] {
+    display: none;
+  }
+}
+
+/* =============================================
+   LAYOUT WRAPPERS
+   ============================================= */
+.app-layout {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Mobile: stack vertically with bottom nav */
+@media (max-width: 767px) {
+  .app-layout {
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: 4rem; /* room for bottom nav */
+  }
+}
+
+.main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* =============================================
+   TRADE VIEW — INNER LAYOUT
+   ============================================= */
+.trade-layout {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .trade-layout {
+    flex-direction: column;
+    overflow-y: auto;
+    height: auto;
+  }
+}
+
+/* Watchlist panel */
+.watchlist-panel {
+  width: 17rem;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+}
+
+@media (max-width: 1023px) {
+  .watchlist-panel {
+    display: none;
+  }
+}
+
+/* Chart + order panel split */
+.chart-order-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 1280px) {
+  .chart-order-layout {
+    flex-direction: row;
+  }
+}
+
+.chart-panel {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.order-panel {
+  width: 22rem;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 1279px) {
+  .order-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* =============================================
+   DATA ROW
+   ============================================= */
+.data-row {
+  transition: background var(--duration) var(--ease-out);
+  cursor: pointer;
+}
+
+.data-row:hover {
+  background: var(--bg-muted);
+}
+
+/* =============================================
+   GLOW TEXT
+   ============================================= */
+.glow-text {
+  text-shadow: 0 0 12px rgba(255,255,255,0.2);
+}
+
+.glow-accent {
+  text-shadow: var(--accent-glow);
+}
+
+.light-theme .glow-text {
+  text-shadow: none;
+}
+
+.light-theme .glow-accent {
+  text-shadow: var(--accent-glow);
+}
+
+/* =============================================
+   LINE CLAMP
+   ============================================= */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =============================================
+   ACCENT BUTTON
+   ============================================= */
+.btn-accent {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  transition: opacity var(--duration) var(--ease-out),
+              transform var(--duration) var(--ease-out),
+              box-shadow var(--duration) var(--ease-out);
+  box-shadow: var(--accent-glow);
+}
+
+.btn-accent:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-accent:active {
+  transform: translateY(0);
+}
+
+.btn-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* =============================================
+   NAV BUTTON
+   ============================================= */
+.nav-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--duration) var(--ease-out),
+              background var(--duration) var(--ease-out);
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+.nav-btn.active {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+@media (max-width: 767px) {
+  .nav-btn {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    flex-direction: column;
+    font-size: 0.5rem;
+  }
+}
+
+/* =============================================
+   TOOLTIP SUPPRESSION ON TOUCH
+   ============================================= */
+@media (hover: none) {
+  .tooltip { display: none !important; }
+}
+
+/* =============================================
+   MOBILE WATCHLIST (horizontal scroll strip)
+   ============================================= */
+.mobile-watchlist {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mobile-watchlist {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .mobile-watchlist::-webkit-scrollbar { display: none; }
+}
+
+.mobile-watchlist-chip {
+  flex-shrink: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-out);
+  white-space: nowrap;
+}
+
+.mobile-watchlist-chip:hover,
+.mobile-watchlist-chip.active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* =============================================
+   CUSTOM SCROLLBAR (containers)
+   ============================================= */
+.custom-scrollbar::-webkit-scrollbar { width: 3px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* =============================================
+   STOCK PRICE ANIMATIONS
+   ============================================= */
+@keyframes flash-green {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(0,255,65,0.15); }
+}
+
+@keyframes flash-red {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(244,63,94,0.15); }
+}
+
+.price-up   { animation: flash-green 0.6s ease; }
+.price-down { animation: flash-red   0.6s ease; }
+
+/* =============================================
+   PAGE TRANSITION
+   ============================================= */
+.page-enter {
+  animation: page-in 0.35s var(--ease-out) forwards;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   RESPONSIVE UTILITIES
+   ============================================= */
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: flex !important; }
+}
+
+@media (min-width: 768px) {
+  .hide-desktop { display: none !important; }
+}
