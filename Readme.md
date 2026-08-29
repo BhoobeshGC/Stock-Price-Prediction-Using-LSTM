@@ -388,22 +388,6 @@ Lighthouse audits on the Vercel production deployment:
 ```
 
 ---
-
-## 📜 License
-
-```
-MIT License — Copyright (c) 2025 AlphaCore Team
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software to deal in the Software without restriction, including the
-rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-sell copies of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
-```
-
----
-
 ## ⭐ Support
 
 If this project helped you, give it a ⭐ on GitHub — it means a lot to us!
